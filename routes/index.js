@@ -26,7 +26,7 @@ router.get('/', function (req, res, next) {
 router.post('/', function (req, res, next) {
   const todo = req.body.add;
   const userId = req.session.userid;
-  const isAuth = Bookean(userId);
+  const isAuth = Boolean(userId);
   knex("tasks")
     .insert({user_id: userId, content: todo})
     .then(function () {
