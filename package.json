@@ -16,6 +16,8 @@
     "knex": "^3.2.10",
     "morgan": "^1.11.0",
     "mysql": "^2.18.1",
+    "passport": "^0.5.3",
+    "passport-local": "^1.0.0",
     "sqlite3": "^6.0.1"
   }
 }
