@@ -3,9 +3,7 @@ const router = express.Router();
 const knex = require('../db/knex');
 
 router.get('/', function (req, res, next) {
-  const userId = req.session.userid;
-  const isAuth = Boolean(userId);
-
+  const isAuth = req.isAuthenticated();
   knex("tasks")
     .select("*")
     .then(function (results) {
@@ -19,16 +17,17 @@ router.get('/', function (req, res, next) {
       console.error(err);
       res.render('index', {
         title: 'ToDo App',
+        isAuth: isAuth,
+        errorMessage: [err.sqlMessage],
       });
     });
 });
 
 router.post('/', function (req, res, next) {
+  const isAuth = req.isAuthenticated();
   const todo = req.body.add;
-  const userId = req.session.userid;
-  const isAuth = Boolean(userId);
   knex("tasks")
-    .insert({user_id: userId, content: todo})
+    .insert({user_id: 1, content: todo})
     .then(function () {
       res.redirect('/')
     })
@@ -36,6 +35,8 @@ router.post('/', function (req, res, next) {
       console.error(err);
       res.render('index', {
         title: 'ToDo App',
+        isAuth: isAuth,
+        errorMessage: [err.sqlMessage],
       });
     });
 });
@@ -43,4 +44,5 @@ router.post('/', function (req, res, next) {
 router.use('/signup', require('./signup'));
 router.use('/signin', require('./signin'));
 router.use('/logout', require('./logout'));
+
 module.exports = router;
